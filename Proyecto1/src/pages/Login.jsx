@@ -4,40 +4,45 @@ import axios from 'axios';
 
 import { useNavigate } from 'react-router-dom';
 
-import { useAuth } from '../context/AuthContext';
-
 import './pages.css';
 
 function Login() {
 
-  const navigate = useNavigate();
-
-  const { login } = useAuth();
-
   const [correo, setCorreo] = useState('');
-
   const [password, setPassword] = useState('');
 
-  const iniciarSesion = async (e) => {
+  const navigate = useNavigate();
+
+  function manejarCorreo(e) {
+    setCorreo(e.target.value);
+  }
+
+  function manejarPassword(e) {
+    setPassword(e.target.value);
+  }
+
+  async function iniciarSesion(e) {
 
     e.preventDefault();
 
     try {
 
       const respuesta = await axios.post(
-        'http://localhost:5000/api/auth/login',
+        'http://localhost:5000/api/auth/Login',
         {
           correo,
           password
         }
       );
 
-      login(
-        respuesta.data.token,
-        respuesta.data.usuario
+      localStorage.setItem(
+        'token',
+        respuesta.data.token
       );
 
-      alert('Bienvenido');
+      console.log(respuesta.data);
+
+      alert('Login exitoso');
 
       navigate('/dashboard');
 
@@ -45,11 +50,12 @@ function Login() {
 
       console.log(error);
 
-      alert('Credenciales incorrectas');
+      alert('Correo o contraseña incorrectos');
     }
-  };
+  }
 
   return (
+
     <div className="login-container">
 
       <form
@@ -63,20 +69,14 @@ function Login() {
           type="email"
           placeholder="Correo"
           value={correo}
-          onChange={(e) =>
-            setCorreo(e.target.value)
-          }
-          required
+          onChange={manejarCorreo}
         />
 
         <input
           type="password"
           placeholder="Contraseña"
           value={password}
-          onChange={(e) =>
-            setPassword(e.target.value)
-          }
-          required
+          onChange={manejarPassword}
         />
 
         <button type="submit">

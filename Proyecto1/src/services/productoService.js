@@ -2,52 +2,119 @@ import API from './api';
 
 const productoService = {
 
+  // OBTENER TODOS
   obtenerProductos: async () => {
 
-    const respuesta = await API.get('/productos');
+    try {
 
-    return respuesta.data;
+      const respuesta = await API.get(
+        '/productos'
+      );
+
+      return respuesta.data;
+
+    } catch (error) {
+
+      console.log(
+        'Error al obtener productos',
+        error
+      );
+
+      throw error;
+    }
   },
 
+  // OBTENER UNO
   obtenerProducto: async (id) => {
 
-    const respuesta = await API.get(
-      `/productos/${id}`
-    );
+    try {
 
-    return respuesta.data;
+      const respuesta = await API.get(
+        `/productos/${id}`
+      );
+
+      return respuesta.data;
+
+    } catch (error) {
+
+      console.log(
+        'Error al obtener producto',
+        error
+      );
+
+      throw error;
+    }
   },
 
+  // CREAR
   crearProducto: async (producto) => {
 
-    const respuesta = await API.post(
-      '/productos',
-      producto
-    );
+    try {
 
-    return respuesta.data;
+      const respuesta = await API.post(
+        '/productos',
+        producto
+      );
+
+      return respuesta.data;
+
+    } catch (error) {
+
+      console.log(
+        'Error al crear producto',
+        error
+      );
+
+      throw error;
+    }
   },
 
+  // ACTUALIZAR
   actualizarProducto: async (
     id,
     producto
   ) => {
 
-    const respuesta = await API.put(
-      `/productos/${id}`,
-      producto
-    );
+    try {
 
-    return respuesta.data;
+      const respuesta = await API.put(
+        `/productos/${id}`,
+        producto
+      );
+
+      return respuesta.data;
+
+    } catch (error) {
+
+      console.log(
+        'Error al actualizar producto',
+        error
+      );
+
+      throw error;
+    }
   },
 
+  // ELIMINAR
   eliminarProducto: async (id) => {
 
-    const respuesta = await API.delete(
-      `/productos/${id}`
-    );
+    try {
 
-    return respuesta.data;
+      const respuesta = await API.delete(
+        `/productos/${id}`
+      );
+
+      return respuesta.data;
+
+    } catch (error) {
+
+      console.log(
+        'Error al eliminar producto',
+        error
+      );
+
+      throw error;
+    }
   }
 
 };

@@ -1,10 +1,7 @@
-import React from 'react';
-
 import {
   BrowserRouter,
   Routes,
-  Route,
-  Navigate
+  Route
 } from 'react-router-dom';
 
 import Login from '../pages/Login';
@@ -13,68 +10,42 @@ import Productos from '../pages/Productos';
 import Ventas from '../pages/Ventas';
 import Reportes from '../pages/Reportes';
 
-import { useAuth }
-from '../context/AuthContext';
-
-function RutaPrivada({ children }) {
-
-  const { usuario, loading } = useAuth();
-
-  if (loading) {
-    return <h2>Cargando...</h2>;
-  }
-
-  return usuario
-    ? children
-    : <Navigate to="/" />;
-}
-
 function AppRoutes() {
 
   return (
+
     <BrowserRouter>
 
       <Routes>
 
+        {/* LOGIN */}
         <Route
           path="/"
           element={<Login />}
         />
 
+        {/* DASHBOARD */}
         <Route
           path="/dashboard"
-          element={
-            <RutaPrivada>
-              <Dashboard />
-            </RutaPrivada>
-          }
+          element={<Dashboard />}
         />
 
+        {/* PRODUCTOS */}
         <Route
           path="/productos"
-          element={
-            <RutaPrivada>
-              <Productos />
-            </RutaPrivada>
-          }
+          element={<Productos />}
         />
 
+        {/* VENTAS */}
         <Route
           path="/ventas"
-          element={
-            <RutaPrivada>
-              <Ventas />
-            </RutaPrivada>
-          }
+          element={<Ventas />}
         />
 
+        {/* REPORTES */}
         <Route
           path="/reportes"
-          element={
-            <RutaPrivada>
-              <Reportes />
-            </RutaPrivada>
-          }
+          element={<Reportes />}
         />
 
       </Routes>
